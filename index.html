@@ -1799,7 +1799,7 @@ html[data-bs-theme="dark"] #welcome{
     width: auto !important;
     margin: 0 0 22px !important;
     color: #536c7d !important;
-    font-family: var(--font-esthetic, Georgia, serif) !important;
+    font-family: Georgia, 'Times New Roman', serif !important;
     font-size: .92rem !important;
     line-height: 1.4 !important;
     letter-spacing: .28em !important;
@@ -1811,7 +1811,7 @@ html[data-bs-theme="dark"] #welcome{
     width: auto !important;
     margin: 0 !important;
     color: #203b50 !important;
-    font-family: var(--font-esthetic, Georgia, serif) !important;
+    font-family: Georgia, 'Times New Roman', serif !important;
     font-size: clamp(3.6rem, 6.2vw, 6.2rem) !important;
     font-weight: 400 !important;
     line-height: .9 !important;
@@ -1831,7 +1831,7 @@ html[data-bs-theme="dark"] #welcome{
     width: auto !important;
     margin: 28px 0 0 !important;
     color: #526a7a !important;
-    font-family: var(--font-esthetic, Georgia, serif) !important;
+    font-family: Georgia, 'Times New Roman', serif !important;
     font-size: .86rem !important;
     line-height: 1.5 !important;
     letter-spacing: .19em !important;
@@ -1842,7 +1842,7 @@ html[data-bs-theme="dark"] #welcome{
     width: auto !important;
     margin: 42px 0 0 !important;
     color: #3c5668 !important;
-    font-family: var(--font-esthetic, Georgia, serif) !important;
+    font-family: Georgia, 'Times New Roman', serif !important;
     font-size: 1rem !important;
     line-height: 1.4 !important;
     text-shadow: none !important;
@@ -1873,7 +1873,7 @@ html[data-bs-theme="dark"] #welcome{
     width: auto !important;
     margin: 22px 0 0 !important;
     color: #657b88 !important;
-    font-family: var(--font-esthetic, Georgia, serif) !important;
+    font-family: Georgia, 'Times New Roman', serif !important;
     font-size: .74rem !important;
     line-height: 1.5 !important;
     text-shadow: none !important;
@@ -2563,268 +2563,6 @@ document.addEventListener("DOMContentLoaded", function () {
 }
 </style>
 
-
-
-
-
-
-
-
-
-<style id="undangan-continuous-skytop-skybottom-fix">
-/* Background desktop berada paling belakang dan blur. */
-html, body {
-    min-height: 100%;
-    background: #eaf0f5 !important;
-}
-body {
-    position: relative;
-    overflow-x: hidden !important;
-}
-body::before {
-    content: "";
-    position: fixed;
-    inset: -24px;
-    z-index: 0;
-    pointer-events: none;
-    background: url("./assets/images/background%20dekstop.webp") center center / cover no-repeat;
-    filter: blur(12px);
-    transform: scale(1.04);
-}
-/* Center the invitation column and remove the separate desktop photo column. */
-#root {
-    position: relative !important;
-    z-index: 1 !important;
-    display: flex !important;
-    flex-flow: column nowrap !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    width: 100% !important;
-    max-width: none !important;
-    min-height: 100vh !important;
-    height: auto !important;
-    margin: 0 auto !important;
-    padding: 0 !important;
-    background: transparent !important;
-}
-#root > .sticky-top {
-    display: none !important;
-}
-#root > div:last-of-type {
-    display: block !important;
-    position: relative !important;
-    flex: 0 0 auto !important;
-    width: min(100%, 590px) !important;
-    max-width: 590px !important;
-    min-width: 0 !important;
-    min-height: 100vh !important;
-    height: auto !important;
-    margin: 0 auto !important;
-    padding: 0 !important;
-    overflow: visible !important;
-    background: transparent !important;
-}
-/* IMPORTANT: sky-top repeats down the whole content; sky-bottom is only at the very end.
-   These are real main backgrounds, not a negative-z-index pseudo-element, so no blank area appears. */
-#root > div:last-of-type > main {
-    display: block !important;
-    position: relative !important;
-    isolation: auto !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-height: 100vh !important;
-    height: auto !important;
-    max-height: none !important;
-    margin: 0 auto !important;
-    padding-bottom: 92px !important;
-    overflow: hidden !important;
-    overflow-x: hidden !important;
-    overflow-y: visible !important;
-    border-radius: 32px !important;
-    background-color: #f8f4ee !important;
-    /* Urutan layer penting: sky-bottom digambar paling depan di bagian bawah,
-       sementara sky-top tetap berulang di belakangnya sepanjang halaman. */
-    background-image:
-        url("./assets/images/sky-bottom.png"),
-        url("./assets/images/sky-top.png") !important;
-    background-position:
-        center bottom,
-        center top !important;
-    background-size:
-        100% auto,
-        100% auto !important;
-    background-repeat:
-        no-repeat,
-        repeat-y !important;
-    /* Ikuti area konten yang bisa di-scroll agar sky-bottom tetap di ujung
-       konten, bukan menempel di bawah viewport. */
-    background-attachment:
-        local,
-        local !important;
-    box-shadow: 0 8px 42px rgba(65, 82, 96, .18) !important;
-}
-#root > div:last-of-type > main > * {
-    position: relative;
-    z-index: 1;
-}
-#root > div:last-of-type > #navbar-menu {
-    position: fixed !important;
-    left: 50% !important;
-    right: auto !important;
-    bottom: 0 !important;
-    transform: translateX(-50%) !important;
-    width: min(100%, 590px) !important;
-    max-width: 590px !important;
-    z-index: 1031 !important;
-    border-radius: 22px 22px 0 0 !important;
-    overflow: hidden;
-}
-@media (max-width: 700px) {
-    body::before { filter: blur(7px); }
-    #root > div:last-of-type,
-    #root > div:last-of-type > main {
-        width: 100% !important;
-        max-width: 100% !important;
-    }
-    #root > div:last-of-type > main {
-        border-radius: 22px !important;
-        box-shadow: none !important;
-    }
-    #root > div:last-of-type > #navbar-menu {
-        width: 100% !important;
-        max-width: 100% !important;
-        border-radius: 18px 18px 0 0 !important;
-    }
-}
-/* Desktop only: keep the OUTER invitation frame rounded while its content scrolls inside it. */
-@media (min-width: 701px) {
-    #root > div:last-of-type {
-        position: fixed !important;
-        top: 0 !important;
-        left: 50% !important;
-        transform: translateX(-50%) !important;
-        width: min(100vw, 590px) !important;
-        max-width: 590px !important;
-        height: 100vh !important;
-        height: 100dvh !important;
-        min-height: 0 !important;
-        margin: 0 !important;
-        border-radius: 28px !important;
-        overflow: hidden !important;
-        clip-path: inset(0 round 28px) !important;
-        -webkit-clip-path: inset(0 round 28px) !important;
-        background: #f8f4ee !important;
-        box-shadow: 0 8px 42px rgba(65, 82, 96, .18) !important;
-        isolation: isolate !important;
-    }
-
-    #root > div:last-of-type > main {
-        width: 100% !important;
-        max-width: 100% !important;
-        height: 100% !important;
-        min-height: 0 !important;
-        max-height: 100% !important;
-        margin: 0 !important;
-        overflow-x: hidden !important;
-        overflow-y: auto !important;
-        -webkit-overflow-scrolling: touch !important;
-        overscroll-behavior-y: contain !important;
-        border-radius: 0 !important;
-        clip-path: none !important;
-        -webkit-clip-path: none !important;
-        box-shadow: none !important;
-        scrollbar-width: none !important;
-        -ms-overflow-style: none !important;
-    }
-
-    #root > div:last-of-type > main::-webkit-scrollbar {
-        display: none !important;
-    }
-}
-</style>
-
-
-<style id="kisah-frame-rounded-desktop-only">
-/* Rounded hanya di desktop. Frame tetap diam; hanya konten cerita yang di-scroll. */
-@media (min-width: 701px) {
-    #love-story-page {
-        position: fixed !important;
-        inset: 0 auto 0 50% !important;
-        transform: translateX(-50%) !important;
-        width: min(100vw, 590px) !important;
-        height: 100vh !important;
-        height: 100dvh !important;
-        margin: 0 !important;
-        overflow: hidden !important;
-        border-radius: 20px !important;
-        clip-path: inset(0 round 20px) !important;
-        -webkit-clip-path: inset(0 round 20px) !important;
-        isolation: isolate !important;
-        scrollbar-width: none !important;
-        -ms-overflow-style: none !important;
-    }
-
-    #love-story-page.is-open {
-        display: block !important;
-    }
-
-    #love-story-page::-webkit-scrollbar,
-    #love-story-page .story-page-content::-webkit-scrollbar {
-        display: none !important;
-        width: 0 !important;
-        height: 0 !important;
-    }
-
-    #love-story-page .story-video-layer {
-        position: absolute !important;
-        inset: 0 !important;
-        width: 100% !important;
-        height: 100% !important;
-        overflow: hidden !important;
-        border-radius: inherit !important;
-        z-index: 0 !important;
-    }
-
-    #love-story-page .story-video {
-        display: block !important;
-        width: 100% !important;
-        height: 100% !important;
-        object-fit: cover !important;
-    }
-
-    #love-story-page .story-video-overlay {
-        position: absolute !important;
-        inset: 0 !important;
-        z-index: 1 !important;
-    }
-
-    #love-story-page .story-page-content {
-        position: absolute !important;
-        inset: 0 !important;
-        width: 100% !important;
-        height: 100% !important;
-        min-height: 0 !important;
-        max-height: 100% !important;
-        margin: 0 !important;
-        padding: 9vh 24px 12vh !important;
-        box-sizing: border-box !important;
-        overflow-x: hidden !important;
-        overflow-y: auto !important;
-        -webkit-overflow-scrolling: touch !important;
-        overscroll-behavior: contain !important;
-        scrollbar-width: none !important;
-        -ms-overflow-style: none !important;
-        z-index: 2 !important;
-    }
-
-    #love-story-page .story-close {
-        position: absolute !important;
-        top: 16px !important;
-        left: 16px !important;
-        z-index: 5 !important;
-    }
-}
-</style>
 </head>
 <body
     data-key="d9faced3377732b0edf19e90d1bde0cd5de04801c75eb41743"
@@ -3304,11 +3042,11 @@ body::before {
                         </div>
                         <hr>
                         <p class="m-0">
-                            No.7, Kp. Malinggut, RT04/RW03, Ds. Wanarjati, Kec. Cibadak, Kabupaten Sukabumi, Jawa Barat (43351)
+                            Bumi Permai Sentosa B5/44, Gang TK Kartini, RT 06/01, Desa Palasari, Kecamatan Legok, Kabupaten Tangerang, Banten
                         </p>
                         <div class="text-center mt-3">
                             <a
-                                href="https://maps.app.goo.gl/QKBMKZReS21ZSrjD7"
+                                href="https://maps.app.goo.gl/jfq11ZiYuHKRVxTCA"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 class="btn btn-outline-auto btn-sm rounded-pill shadow px-3"
