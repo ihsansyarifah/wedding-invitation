@@ -2563,6 +2563,19 @@ document.addEventListener("DOMContentLoaded", function () {
 }
 </style>
 
+<style id="hide-comment-image-upload">
+/* Sembunyikan kontrol unggah gambar pada kolom balasan komentar. */
+#comments input[type="file"],
+#comments button:has(i.fa-image),
+#comments button:has(i.fa-images),
+#comments button:has(i[class*="image-upload"]),
+#comments label:has(i.fa-image),
+#comments label:has(i.fa-images),
+#comments [class*="image-upload"],
+#comments [class*="upload-image"] {
+    display: none !important;
+}
+</style>
 </head>
 <body
     data-key="d9faced3377732b0edf19e90d1bde0cd5de04801c75eb41743"
