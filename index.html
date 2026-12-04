@@ -3609,16 +3609,19 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 <style id="desktop-cover-font-match-mobile">
-/* Samakan JENIS font cover desktop dengan mobile; posisi dan ukuran tetap. */
+/* Desktop mengikuti jenis font mobile. Tidak mengubah posisi, ukuran, atau jarak. */
 @media (min-width: 992px) {
   #welcome .welcome-card > p:first-of-type,
+  #welcome .welcome-name,
+  #welcome .welcome-name-line,
+  #welcome .welcome-name-amp,
   #welcome .welcome-date,
   #welcome #guest-name,
   #welcome .small {
     font-family: var(--font-esthetic, Georgia, serif) !important;
   }
 
-  #welcome .welcome-name,
+  /* Tombol tetap memakai font tombol bawaan seperti pada mobile. */
   #welcome .btn {
     font-family: 'Josefin Sans', sans-serif !important;
   }
