@@ -3607,5 +3607,23 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 })();
 </script>
+
+<style id="desktop-cover-font-match-mobile">
+/* Samakan JENIS font cover desktop dengan mobile; posisi dan ukuran tetap. */
+@media (min-width: 992px) {
+  #welcome .welcome-card > p:first-of-type,
+  #welcome .welcome-date,
+  #welcome #guest-name,
+  #welcome .small {
+    font-family: var(--font-esthetic, Georgia, serif) !important;
+  }
+
+  #welcome .welcome-name,
+  #welcome .btn {
+    font-family: 'Josefin Sans', sans-serif !important;
+  }
+}
+</style>
+
 </body>
 </html>
